@@ -1,6 +1,6 @@
 # Mockingjay Whistle Trainer
 
-Practice the four-note Mockingjay whistle from The Hunger Games in your browser. [Open the Mockingjay Whistle Trainer](https://skushneryuk.github.io/mockingjay-whistle/) · [Тренажёр свиста пересмешницы](https://skushneryuk.github.io/mockingjay-whistle/ru/)
+Practice the four-note Mockingjay whistle from The Hunger Games in your browser. [Open the Mockingjay Whistle Trainer](https://skushneryuk.github.io/mockingjay-whistle/) · [Тренажёр свиста сойки-пересмешницы](https://skushneryuk.github.io/mockingjay-whistle/ru/)
 
 On narrow and touch screens, start and stop practice from the bottom bar. **Settings** in that bar opens the same controls as the desktop sidebar.
 
