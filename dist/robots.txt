@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mockingjay-whistle-trainer.github.io/sitemap.xml
