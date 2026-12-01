@@ -9,15 +9,16 @@ const modes = ['steps', 'echo', 'rhythm', 'free'];
 const pages = ['practice', 'progress', 'guide'];
 const SETTINGS_KEY = 'mockingjay-settings';
 const HISTORY_KEY = 'mockingjay-history';
+const language = document.documentElement.lang === 'ru' ? 'ru' : 'en';
 const defaults = {
-  language: 'en', mode: 'steps', bpm: TEMPOS.normal, difficulty: 'beginner',
+  mode: 'steps', bpm: TEMPOS.normal, difficulty: 'beginner',
   chart: 'follow', audioSource: 'recording', octave: 5, anyOctave: true, sensitivity: 0.006, volume: 55,
 };
 const settings = loadSettings();
 let history = loadHistory();
-const t = key => copy[settings.language][key];
+const t = key => copy[language][key];
 const tolerance = () => DIFFICULTIES[settings.difficulty];
-const locale = () => settings.language === 'ru' ? 'ru-RU' : 'en-US';
+const locale = () => language === 'ru' ? 'ru-RU' : 'en-US';
 
 const canvas = $('pitch-canvas');
 const chart = new PitchChart(canvas);
@@ -52,7 +53,7 @@ function loadSettings() {
   const saved = readLocal(SETTINGS_KEY, {});
   const next = { ...defaults };
   const allowed = {
-    language: Object.keys(copy), mode: modes, chart: ['follow', 'live'], audioSource: ['recording', 'synth'],
+    mode: modes, chart: ['follow', 'live'], audioSource: ['recording', 'synth'],
     bpm: Object.values(TEMPOS), difficulty: Object.keys(DIFFICULTIES), octave: [4, 5, 6],
     sensitivity: [0.003, 0.006, 0.018],
   };
@@ -107,11 +108,8 @@ function renderNotice() {
 }
 
 function localize() {
-  document.documentElement.lang = settings.language;
-  document.title = t('title');
   for (const el of all('[data-copy]')) setText(el, t(el.dataset.copy));
   for (const el of all('[data-label]')) el.setAttribute('aria-label', t(el.dataset.label));
-  press('[data-language]', el => el.dataset.language === settings.language);
   renderSettings();
   renderNotice();
   renderHistory();
@@ -148,11 +146,11 @@ function renderChartMode() {
 function renderNotes() {
   $('note-cards').replaceChildren(...notes.map((note, index) => {
     const card = document.createElement('button');
-    const name = settings.language === 'ru' ? note.name : note.latin;
+    const name = language === 'ru' ? note.name : note.latin;
     card.type = 'button';
     card.className = 'note-card';
     card.dataset.note = index;
-    card.setAttribute('aria-label', `${t('playNote')} ${noteName(note.midi, settings.language)}`);
+    card.setAttribute('aria-label', `${t('playNote')} ${noteName(note.midi, language)}`);
     const fill = document.createElement('span');
     fill.className = 'note-fill';
     fill.setAttribute('aria-hidden', 'true');
@@ -226,9 +224,9 @@ function renderPitch() {
   let message = 'deviation';
   if (cents !== null) message = change ? 'changePitch' : inRange ? 'inRange' : cents < 0 ? 'raisePitch' : 'lowerPitch';
 
-  setText($('heard-note'), heardMidi === null ? '—' : noteName(heardMidi, settings.language));
+  setText($('heard-note'), heardMidi === null ? '—' : noteName(heardMidi, language));
   setText($('heard-frequency'), localizedFrequency(lastFrequency));
-  setText($('target-note'), midi === null ? '—' : noteName(midi, settings.language));
+  setText($('target-note'), midi === null ? '—' : noteName(midi, language));
   setText($('target-frequency'), localizedFrequency(midi === null ? null : midiToHz(midi)));
   setText($('intonation-message'), t(message));
   $('intonation-message').classList.toggle('good', inRange && !change);
@@ -480,7 +478,7 @@ function frame(now) {
     chart.draw({
       notes, points, now, traceStart, running: phase === 'running', live: liveChart(),
       selected: lastSession ? undefined : selectedIndex(), cursor: playbackProgress(),
-      tolerance: tolerance(), locale: settings.language, seconds: t('seconds'),
+      tolerance: tolerance(), locale: language, seconds: t('seconds'),
     });
     needsDraw = false;
   }
@@ -538,6 +536,7 @@ function showPage() {
     if (el.dataset.page === page) el.setAttribute('aria-current', 'page');
     else el.removeAttribute('aria-current');
   }
+  for (const link of all('[data-language]')) link.hash = page === 'practice' ? '' : page;
   if (page === 'practice') requestAnimationFrame(resizeChart);
   window.scrollTo(0, 0);
 }
@@ -553,13 +552,6 @@ function placeSettings() {
   if (settingsPanel.parentElement !== container) container.append(settingsPanel);
 }
 
-for (const button of all('[data-language]')) {
-  button.addEventListener('click', () => {
-    settings.language = button.dataset.language;
-    saveLocal(SETTINGS_KEY, settings);
-    localize();
-  });
-}
 for (const button of all('[data-chart]')) {
   button.addEventListener('click', () => {
     settings.chart = button.dataset.chart;

@@ -75,18 +75,18 @@ h1, h2, h3, p, dl, dd { margin: 0; }
   border: 1px solid var(--line);
   border-radius: 6px;
 }
-.language-switch button {
+.language-switch a {
+  display: grid;
+  place-items: center;
   min-width: 33px;
   min-height: 29px;
-  border: 0;
   border-radius: 3px;
-  background: transparent;
   color: var(--muted);
   font-size: 12px;
   font-weight: 650;
 }
-.language-switch button:hover { color: var(--text); }
-.language-switch button[aria-pressed="true"] { background: #36271c; color: var(--gold-bright); }
+.language-switch a:hover { color: var(--text); }
+.language-switch a[aria-current] { background: #36271c; color: var(--gold-bright); }
 
 main.shell { padding-bottom: 48px; }
 .hero {
@@ -393,8 +393,8 @@ select:disabled { color: var(--muted); }
   }
   .header-inner { gap: 14px; }
   .primary-nav { gap: 18px; }
-  .primary-nav a, .language-switch button { min-height: 44px; }
-  .language-switch button { min-width: 36px; }
+  .primary-nav a, .language-switch a { min-height: 44px; }
+  .language-switch a { min-width: 36px; }
   main.shell { padding-bottom: 24px; }
   #page-practice { padding-bottom: calc(var(--dock-clearance) + env(safe-area-inset-bottom)); }
   .workspace { grid-template-columns: minmax(0, 1fr); }

@@ -1,6 +1,6 @@
 # Mockingjay Whistle Trainer
 
-Practice the four-note Mockingjay whistle from The Hunger Games in your browser. Use **EN** or **RU** to switch the interface language. [Open the Mockingjay Whistle Trainer](https://skushneryuk.github.io/mockingjay-whistle/)
+Practice the four-note Mockingjay whistle from The Hunger Games in your browser. [Open the Mockingjay Whistle Trainer](https://skushneryuk.github.io/mockingjay-whistle/) · [Тренажёр свиста пересмешницы](https://skushneryuk.github.io/mockingjay-whistle/ru/)
 
 On narrow and touch screens, start and stop practice from the bottom bar. **Settings** in that bar opens the same controls as the desktop sidebar.
 
@@ -14,6 +14,8 @@ node server.mjs
 
 Open [http://localhost:4173](http://localhost:4173). The browser asks for microphone access when you start practice. Pitch analysis runs on the device. Settings and the last 50 completed phrases are saved in the browser.
 
+Use **EN** or **RU** to switch languages. Run `npm run build` after editing `dist/index.html` or `dist/language.mjs` to regenerate the Russian page for local testing.
+
 ## Practice
 
 - **Note by note** advances when you hold each target. **Echo** plays the sample and gives a count-in. **Rhythm** scores pitch and timing after a three-beat count-in. **Tuner** displays pitch without scoring.
@@ -26,7 +28,7 @@ The pitch sequence is G–B♭–A–D. The Russian cards read Соль–Си�
 
 ## Publish later
 
-Push the repository to GitHub. Under **Settings → Pages → Source**, choose **GitHub Actions**, then run **Publish to GitHub Pages** from the **Actions** tab. The manually triggered workflow uploads `dist/`. All assets use relative paths so the site can run under the repository’s Pages subpath. Pages serves it over HTTPS for microphone access. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+Push the repository to GitHub. Under **Settings → Pages → Source**, choose **GitHub Actions**, then run **Publish to GitHub Pages** from the **Actions** tab. The manually triggered workflow regenerates the Russian page and uploads `dist/`. The interface assets use relative paths so the site can run under the repository’s Pages subpath. Pages serves it over HTTPS for microphone access. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Verify
 

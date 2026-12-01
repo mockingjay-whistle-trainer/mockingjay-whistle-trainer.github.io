@@ -1,6 +1,10 @@
 export const copy = {
   en: {
     title: 'Mockingjay Whistle Trainer | The Hunger Games',
+    emblemAlt: 'Golden mockingjay pin with a bird and arrow',
+    initialTarget: 'G5',
+    initialFrequency: '784 Hz',
+    initialTolerance: '±2 semitones',
     brand: 'Mockingjay',
     nav: 'Main navigation',
     practice: 'Practice',
@@ -112,7 +116,13 @@ export const copy = {
     historyUnavailable: 'This browser could not save the score to your history.',
   },
   ru: {
-    title: 'Свист пересмешницы | Голодные игры',
+    title: 'Свист пересмешницы из «Голодных игр» — тренажёр',
+    description: 'Повтори свист пересмешницы из «Голодных игр» — Соль, Си♭, Ля и Ре. Послушай образец и тренируйся с графиком высоты звука.',
+    previewAlt: 'Золотая эмблема пересмешницы на тёмном бронзовом фоне',
+    emblemAlt: 'Золотая эмблема пересмешницы с птицей и стрелой',
+    initialTarget: 'Соль5',
+    initialFrequency: '784 Гц',
+    initialTolerance: '±2 полутона',
     brand: 'Пересмешница',
     nav: 'Основная навигация',
     practice: 'Тренировка',

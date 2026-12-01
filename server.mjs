@@ -11,6 +11,7 @@ const types = {
   '.xml': 'application/xml; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
+  '.jpg': 'image/jpeg',
   '.webp': 'image/webp',
   '.wav': 'audio/wav',
 };
@@ -37,7 +38,12 @@ createServer(async (req, res) => {
       send(res, '.mjs', await readFile(new URL('./tests/browser-fixture.mjs', import.meta.url)));
       return;
     }
-    const file = path.resolve(root, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+    if (url.pathname === '/ru') {
+      res.writeHead(308, { Location: `/ru/${url.search}` }).end();
+      return;
+    }
+    const requestedPath = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;
+    const file = path.resolve(root, '.' + decodeURIComponent(requestedPath));
     if (!file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     const body = await readFile(file);
     send(res, path.extname(file), body);
