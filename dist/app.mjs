@@ -6,7 +6,7 @@ import { copy } from './language.mjs';
 const $ = id => document.getElementById(id);
 const all = selector => document.querySelectorAll(selector);
 const modes = ['steps', 'echo', 'rhythm', 'free'];
-const pages = ['practice', 'progress', 'guide'];
+const pages = ['practice', 'progress'];
 const SETTINGS_KEY = 'mockingjay-settings';
 const HISTORY_KEY = 'mockingjay-history';
 const language = document.documentElement.lang === 'ru' ? 'ru' : 'en';
@@ -331,16 +331,8 @@ function beginSession(count = 0) {
 async function scheduleMelody(noteIndices, token, echo = false) {
   await reference.prepare(settings.audioSource);
   if (token !== generation) return;
-  let cursor = audio.currentTime + 0.1;
-  const spans = [];
-  for (const index of noteIndices) {
-    const note = notes[index];
-    const duration = note.duration / 1000;
-    reference.play(settings.audioSource, index, midiToHz(note.midi), cursor, duration);
-    spans.push({ index, start: cursor, end: cursor + duration });
-    cursor += duration;
-  }
-  playback = { end: cursor + 0.16, spans, index: noteIndices[0], echo };
+  const { spans, end } = reference.playMelody(settings.audioSource, notes, noteIndices, audio.currentTime + 0.1);
+  playback = { end: end + 0.16, spans, index: noteIndices[0], echo };
   refresh();
 }
 
@@ -523,6 +515,10 @@ function renderHistory() {
 
 function showPage() {
   const hash = location.hash.slice(1);
+  if (hash === 'guide') {
+    location.replace(document.querySelector('[data-page="guide"]').href);
+    return;
+  }
   const page = pages.includes(hash) ? hash : 'practice';
   if (page !== 'practice' && settingsDialog.open) settingsDialog.close();
   if (page !== 'practice' && phase !== 'idle') stopAll('', { preserveTrace: true });

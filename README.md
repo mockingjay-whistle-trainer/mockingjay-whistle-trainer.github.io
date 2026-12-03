@@ -14,7 +14,7 @@ node server.mjs
 
 Open [http://localhost:4173](http://localhost:4173). The browser asks for microphone access when you start practice. Pitch analysis runs on the device. Settings and the last 50 completed phrases are saved in the browser.
 
-Use **EN** or **RU** to switch languages. Run `npm run build` after editing `dist/index.html` or `dist/language.mjs` to regenerate the Russian page for local testing.
+Use **EN** or **RU** to switch languages. The [English guide](http://localhost:4173/guide/) and [Russian guide](http://localhost:4173/ru/guide/) show the four notes, a playable example, and practice steps. Run `npm run build` after editing `dist/index.html`, `dist/guide/index.html`, or `dist/language.mjs` to regenerate the Russian pages for local testing.
 
 ## Practice
 
@@ -28,7 +28,7 @@ The pitch sequence is G–B♭–A–D. The Russian cards read Соль–Си�
 
 ## Publish later
 
-Push the repository to GitHub. Under **Settings → Pages → Source**, choose **GitHub Actions**, then run **Publish to GitHub Pages** from the **Actions** tab. The manually triggered workflow regenerates the Russian page and uploads `dist/`. The interface assets use relative paths so the site can run under the repository’s Pages subpath. Pages serves it over HTTPS for microphone access. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
+Push the repository to GitHub. Under **Settings → Pages → Source**, choose **GitHub Actions**, then run **Publish to GitHub Pages** from the **Actions** tab. The manually triggered workflow regenerates the Russian pages and uploads `dist/`. The interface assets use relative paths so the site can run under the repository’s Pages subpath. Pages serves it over HTTPS for microphone access. [GitHub Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 
 ## Verify
 

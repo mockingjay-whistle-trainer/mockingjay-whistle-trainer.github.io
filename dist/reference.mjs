@@ -1,3 +1,5 @@
+import { midiToHz } from './pitch.mjs';
+
 const recordingUrl = new URL('./assets/recorded-whistle.wav', import.meta.url);
 const recordingPitches = [1572, 1885, 1727, 1573];
 const segmentLength = 1.5;
@@ -77,6 +79,19 @@ export class ReferenceAudio {
     node.detune.linearRampToValueAtTime(1, start + 0.085);
     node.detune.linearRampToValueAtTime(-3, start + duration);
     this.addVoice(node, start, duration, 0.135 * attenuation, 0.072, 0.12);
+  }
+
+  playMelody(kind, notes, indices, start) {
+    let cursor = start;
+    const spans = [];
+    for (const index of indices) {
+      const { midi, duration } = notes[index];
+      const seconds = duration / 1000;
+      this.play(kind, index, midiToHz(midi), cursor, seconds);
+      spans.push({ index, start: cursor, end: cursor + seconds });
+      cursor += seconds;
+    }
+    return { spans, end: cursor };
   }
 
   countIn(frequency, start) {

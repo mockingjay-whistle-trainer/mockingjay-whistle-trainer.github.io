@@ -39,8 +39,8 @@ createServer(async (req, res) => {
       send(res, '.mjs', await readFile(new URL('./tests/browser-fixture.mjs', import.meta.url)));
       return;
     }
-    if (url.pathname === '/ru') {
-      res.writeHead(308, { Location: `/ru/${url.search}` }).end();
+    if (['/ru', '/guide', '/ru/guide'].includes(url.pathname)) {
+      res.writeHead(308, { Location: `${url.pathname}/${url.search}` }).end();
       return;
     }
     const requestedPath = url.pathname.endsWith('/') ? `${url.pathname}index.html` : url.pathname;

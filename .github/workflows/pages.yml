@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
-      - name: Build Russian page
+      - name: Build Russian pages
         run: node build.mjs
       - uses: actions/upload-pages-artifact@v4
         with:
